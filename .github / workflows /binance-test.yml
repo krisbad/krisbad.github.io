@@ -1,0 +1,9 @@
+name: Binance test
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Binance futures
+        run: |
+          curl -s -o /dev/null -w "futures HTTP %{http_code}\n" https://fapi.binance.com/fapi/v1/ping
